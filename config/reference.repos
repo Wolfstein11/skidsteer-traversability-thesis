@@ -1,0 +1,9 @@
+repositories:
+  skidbot-robot:
+    type: git
+    url: https://github.com/KroNton/skidbot-robot.git
+    version: master
+  WildSeed:
+    type: git
+    url: https://github.com/ricardodeazambuja/WildSeed.git
+    version: main

@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.egg-info/
+dist/
+# ROS 2 / colcon
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+# Imported external repositories (NOT tracked)
+ros2_ws/src/grid_map/
+ros2_ws/src/elevation_mapping_cupy/
+ros2_ws/src/nav2_gridmap_traversability_layer/
+ros2_ws/src/navigation2/
+references/
+# Experimental data / generated maps
+bags/
+rosbags/
+datasets/
+*.db3
+*.mcap
+*.bag
+*.pcd
+*.ply
+*.las
+*.laz
+*.npy
+*.npz
+*.pt
+*.pth
+*.onnx
+*.log
+.DS_Store
+.vscode/

@@ -165,3 +165,32 @@ No se ha probado ROS 2 ni Gazebo.
 
 Esta entrega es un prototipo de investigación reproducible,
 NO evidencia de transitabilidad física.
+
+
+## Sensibilidad a la resolución del mapa
+
+La misma depresión sintética de radios 0.65 x 0.45 m y profundidad
+0.40 m puede producir clasificaciones distintas según la resolución
+de la cuadrícula observada. Al pasar de 32 a 64 intervalos por lado
+sobre una región de 8 m, la interpolación de alturas conserva mejor
+la pendiente pronunciada próxima al borde.
+
+La prueba automatizada compara expresamente ambas resoluciones,
+manteniendo geometría real, muestreo de ruta, criterio de pendiente,
+orientaciones y niveles de ruido fijos. El cribado puede dejar de
+detectar una condición geométrica que sí aparece a mayor resolución.
+No interpretar esto como un falso negativo físico cuantificado
+sin disponer primero de un criterio independiente de contacto.
+
+Esto plantea un parámetro experimental adicional: estudiar cómo
+la discretización espacial del mapa, la precisión de elevación y
+la densidad de muestras de trayectorias afectan simultáneamente
+la sensibilidad y los costes computacionales.
+
+En particular, un bache negativo no es automáticamente inseguro
+ni queda siempre detectado por el modelo planar de cuatro puntos.
+Una cavidad entre ruedas puede presentar un despeje de chasis
+suficiente, una incompatibilidad de apoyo no capturada por el
+modelo o sencillamente una condición fuera de las muestras.
+La evaluación física con Gazebo y posteriormente evidencia
+experimental es necesaria para interpretar correctamente cada caso.

@@ -144,3 +144,30 @@ Las bandas k*sigma son hipótesis exploratorias, **no** intervalos
 con confianza probabilística calibrada. Todavía NO hay raycasting,
 oclusiones reales, navegación ni pruebas ROS 2/Gazebo. Esta rama
 depende de los PR #2 y #3; el PR #1 permanece independiente.
+
+
+## Iteración 5 — rutas discretizadas (rama feature)
+
+El módulo src/traversability_core/trajectory.py interpola hitos Pose2D
+del robot skid-steering, controla el desplazamiento traslacional y
+angular entre muestras y agrega los resultados geométricos con
+incertidumbre para una ruta completa.
+
+- Resultados por tramo y ruta: safe/caution/unknown/unsafe, peligros,
+  posiciones con falta de observación y cotas de holgura.
+- Se mantiene el mismo mapa de observaciones para comparar rutas
+  predefinidas, sin dar al evaluador acceso al ground truth.
+- No se selecciona ninguna ruta automáticamente ni se declara que un
+  resultado safe garantice una maniobra físicamente ejecutable.
+- El muestreo discreto NO reemplaza un chequeo continuo de colisiones.
+
+Desde Windows, sin ROS 2:
+
+~~~powershell
+python -m unittest discover -s tests -v
+python scripts/compare_trajectories.py --cells 64 --mode both
+~~~
+
+Guía: [docs/trajectory-screening.md](docs/trajectory-screening.md).
+La rama feature/trajectory-geometric-screening depende de los
+PR #2 -> #3 -> #4; PR #1 sigue aislado hasta Gazebo.

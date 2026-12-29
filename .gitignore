@@ -34,3 +34,4 @@ datasets/
 *.log
 .DS_Store
 .vscode/
+generated/

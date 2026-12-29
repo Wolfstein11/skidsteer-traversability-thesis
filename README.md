@@ -1,6 +1,6 @@
 # Skid-Steer Terrain Traversability — tesis de maestría
 
-> **Estado:** esqueleto inicial. Sin integración ROS 2 probada ni validación física. Repositorio previsto: `Wolfstein11/skidsteer-traversability-thesis`.
+ > **Estado:** repositorio público en desarrollo. Se ha preparado un paquete Xacro/Gazebo en rama de trabajo; sin compilación ROS 2 ni validación física.
 
 Investigación sobre **evaluación de transitabilidad dependiente de pose e incertidumbre** para un robot móvil de **cuatro ruedas fijas, skid-steering**, ante depresiones y terreno irregular. Construye sobre nuestra formulación cinemática publicada, sin confundir un modelo matemático nominal con comportamiento físico rueda-suelo.
 
@@ -19,7 +19,7 @@ src/traversability_core/      prototipo matemático puro Python (sin ROS)
 tests/                        comprobaciones geométricas básicas
 docs/                         arquitectura, hoja de ruta y decisiones
 scripts/                      importación de dependencias y publicación en GitHub
-ros2_ws/src/                  espacio reservado para paquetes ROS 2 propios
+ros2_ws/src/                  paquete de descripción ROS 2 (en rama feature; pendiente validación)
 .github/workflows/            CI para la parte Python
 ```
 
@@ -78,3 +78,10 @@ Los scripts antiguos `create_public_repo.*` se han descartado de este paquete: *
 - No subir PDF editorial del artículo ni material institucional de terceros sin comprobar derechos.
 - Resultados y cifras de ejemplo deben etiquetarse como hipotéticos hasta realizar ensayos.
 - **Licencia del código propio: pendiente de decisión del titular.** La visibilidad pública no equivale a una licencia de reutilización.
+
+
+## Iteración en GitHub antes de Ubuntu
+
+En `feature/ros2-robot-scaffold` se ha añadido `skidsteer_description`: modelo Xacro de cuatro ruedas, variante rígida, variante suspendida con articulaciones prismáticas pasivas, mundo SDF plano, lanzamiento y pruebas estáticas en CI.
+
+**No se han ejecutado ROS 2 ni Gazebo.** La integración de resortes, el movimiento real del plugin y los parámetros físicos deberán validarse en Ubuntu. Consulta [docs/ubuntu-validation.md](docs/ubuntu-validation.md), [docs/windows-github-work.md](docs/windows-github-work.md) y [docs/suspension-model.md](docs/suspension-model.md).

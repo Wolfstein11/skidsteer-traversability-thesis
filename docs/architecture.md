@@ -30,3 +30,28 @@ Control diferencial nominal (skid-steering) + supervisión
 3. **Mapa:** grid 2.5D, incluyendo estado desconocido, no inventar puntos al ocultarse el fondo de un bache.
 4. **Dependencia de orientación:** una capa 2D de Nav2 es baseline, no representa en general `C(x,y,theta)`; estudiar evaluación por primitivas de State Lattice.
 5. **Validación:** medir cobertura, precision/recall, misiones exitosas y incidentes; SLAM / integración numérica no es validación física de deslizamiento.
+
+
+## Implementación Python desacoplada (iteración de geometría)
+
+La evolución inicial se mantiene separada de ROS 2:
+
+    TerrainField (analítico) -- solo laboratorio --> GroundTruthSurface
+    ElevationGrid (altura + unknown) -------------> ElevationSurface
+                                                     |
+    Pose2D + RobotGeometry + ScreeningConfig --------+
+                                                     |
+                                              screen_pose
+                                              sweep_headings
+                                                     |
+                          safe/unsafe/unknown + razones + métricas
+
+La futura tubería perceptual deberá producir ElevationGrid u otro
+proveedor que implemente height_at(x,y)->float|None y no consultar
+directamente TerrainField. Esto evita filtrar ground truth al
+algoritmo que se pretende evaluar.
+
+El evaluador solo es un cribado geométrico (puntos de contacto +
+holgura de un plano inferior aproximado). No calcula fuerzas,
+adhesión, slip, masa distribuida ni equilibrio de suspensión;
+separar estos fenómenos de la cinemática del artículo es obligatorio.

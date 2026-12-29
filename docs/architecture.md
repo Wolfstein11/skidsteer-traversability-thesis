@@ -83,3 +83,25 @@ los puntos muestreados. La transición de intervalos a inferencia
 probabilística calibrada necesita estudiar correlaciones, sesgos,
 oclusiones verdaderas y error de localización. Consultar
 docs/uncertainty-observability.md.
+
+
+## Iteración 5 — cribado de rutas
+
+    ObservedGrid(mean,sigma,None) ---> screen_uncertain_pose
+                                              ^
+    WaypointPath(x,y,theta) -> sample_waypoint_path
+                                              |
+                                              v
+                        screen_route (lista de evaluaciones por pose)
+                                              |
+                                              v
+                RouteScreening: unsafe/unknown/caution/safe, razones
+
+compare_routes utiliza exactamente el mismo proveedor de elevaciones
+para todas las rutas comparadas; no ofrece una clasificación estadística
+calibrada ni decide rutas óptimas. Las trayectorias discretas se
+muestrean por traslación, variación angular y desplazamiento nominal
+de la esquina más distante del chasis. Aún hacen falta
+continuidad geométrica y verificación de restricciones dinámicas.
+
+Consultar docs/trajectory-screening.md.

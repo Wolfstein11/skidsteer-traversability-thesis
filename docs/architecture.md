@@ -55,3 +55,31 @@ El evaluador solo es un cribado geométrico (puntos de contacto +
 holgura de un plano inferior aproximado). No calcula fuerzas,
 adhesión, slip, masa distribuida ni equilibrio de suspensión;
 separar estos fenómenos de la cinemática del artículo es obligatorio.
+
+
+## Iteración M3: datos observados vs oráculo
+
+    TerrainField (solo simulador de medidas / ground truth offline)
+             |
+             v
+    make_synthetic_observations(configuracion de sensor)
+             |
+             v
+    ObservedGrid[HeightEstimate(mean,sigma) | None]
+             |
+             v
+    screen_uncertain_pose(pose, geometria, screening, k_sigma)
+             |
+             v
+    unsafe / caution / unknown / safe + métricas y razones
+
+En la evaluación futura con sensores reales, la entrada ObservedGrid
+se obtendrá del procesamiento de nube de puntos/mapas de elevación.
+El evaluador no debe tener acceso a TerrainField ni a las
+etiquetas de obstáculos usadas para medir el desempeño.
+
+Las bandas son aproximaciones marginales y su acotación se limita a
+los puntos muestreados. La transición de intervalos a inferencia
+probabilística calibrada necesita estudiar correlaciones, sesgos,
+oclusiones verdaderas y error de localización. Consultar
+docs/uncertainty-observability.md.

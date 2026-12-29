@@ -21,7 +21,7 @@ class CompareTrajectoriesCliTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             a, b = (Path(folder)/n for n in ("a.json", "b.json"))
             args = (
-                "--cells", "32", "--mode", "rigid",
+                "--cells", "64", "--mode", "rigid",
                 "--dropout", "0", "--noise-sigma-m", "0",
                 "--k-sigma", "0", "--step-m", ".15",
                 "--heading-step-deg", "20",
@@ -47,6 +47,35 @@ class CompareTrajectoriesCliTests(unittest.TestCase):
             self.assertLess(direct["distance_m"], detour["distance_m"])
             self.assertNotIn("samples", direct)
             self.assertNotIn("samples", detour)
+
+
+    def test_resolution_can_change_geometric_classification(self):
+        # The same real-parameter synthetic basin is sampled through two
+        # heightmaps. Smoothing at coarse resolution can hide a hazard.
+        with tempfile.TemporaryDirectory() as folder:
+            outputs = []
+            for cells in ("32", "64"):
+                path = Path(folder) / f"c{cells}.json"
+                proc = self.run_cli(
+                    "--cells", cells, "--mode", "rigid",
+                    "--dropout", "0", "--noise-sigma-m", "0",
+                    "--k-sigma", "0", "--step-m", ".15",
+                    "--heading-step-deg", "20",
+                    "--corner-step-m", ".18",
+                    "--output", str(path),
+                )
+                self.assertEqual(proc.returncode, 0, proc.stderr)
+                outputs.append(json.loads(path.read_text(encoding="utf8")))
+            self.assertEqual(outputs[0]["results"][0]["status"], "safe")
+            self.assertEqual(outputs[1]["results"][0]["status"], "unsafe")
+            self.assertEqual(
+                outputs[0]["scenario"]["basin"],
+                outputs[1]["scenario"]["basin"],
+            )
+            self.assertEqual(
+                outputs[0]["evaluation_settings"]["sampling"],
+                outputs[1]["evaluation_settings"]["sampling"],
+            )
 
     def test_no_observations_never_recommended(self):
         with tempfile.TemporaryDirectory() as folder:

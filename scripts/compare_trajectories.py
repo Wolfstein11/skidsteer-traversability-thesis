@@ -75,7 +75,7 @@ def main(argv: list[str] | None = None) -> int:
         # Fixed reference scenario; its design is public and not a
         # fair comparison of planners with hidden test terrain.
         config = TerrainConfig(size_m=8., cells=args.cells, count=0)
-        basin = Depression(0., 0., .65, .45, .22)
+        basin = Depression(0., 0., .65, .45, .40)
         field = TerrainField(config, (basin,))
         sensor = SyntheticObservationConfig(
             x_m=0., y_m=0., heading_deg=0.,

@@ -23,3 +23,19 @@
   de ElevationGrid (adaptador para datos percibidos).
 - No fusionar o reportar seguridad operativa basándose exclusivamente
   en las pruebas geométricas Python.
+
+
+## Decisiones sobre observabilidad (2026-12-29)
+
+- M3 se construye a partir de la rama geométrica del PR #3,
+  preservando la trazabilidad de los PR #2 y #1.
+- Se introduce HeightEstimate(mean,sigma) y None para
+  observaciones ausentes; no se imputa terreno plano.
+- El generador puede utilizar ground truth solo para
+  SIMULAR mediciones; el evaluador consume ObservedGrid.
+- Un margen k*sigma no se presenta como intervalo de confianza
+  conjunto o probabilidad calibrada de seguridad.
+- Se distinguen peligro geométrico definido, posible,
+  información insuficiente y umbrales no violados en muestras.
+- La cobertura rango/FoV + dropout es sintética; la oclusión real
+  por raycasting y la dinámica rueda-suelo siguen pendientes.

@@ -95,3 +95,25 @@ La salida incluye ground_truth.csv, metadata.json, heightmap.png y una
 plantilla SDF. La carga de Gazebo y la concordancia física de su heightmap
 **siguen pendientes de prueba en Ubuntu**. Consulte
 [docs/terrain-generator.md](docs/terrain-generator.md).
+
+
+## Baseline geométrico de transitabilidad (PR encadenado)
+
+La rama feature/geometric-traversability-baseline incorpora el filtro
+experimental de cuatro apoyos, holgura bajo chasis, orientación y
+regiones desconocidas mediante el módulo Python
+src/traversability_core/screening.py. Usa los escenarios generados
+por el PR #2, pero también admite una cuadrícula de elevación con
+celdas desconocidas sin acceder al ground truth.
+
+Prueba reproducible desde Windows, sin ROS 2:
+
+~~~powershell
+python -m unittest discover -s tests -v
+python scripts/screen_terrain.py --seed 42 --count 3 --mode both --headings "0,30,45,60,90"
+~~~
+
+Consultar docs/geometric-screening.md. **IMPORTANTE:** la categoría
+safe solo indica que no se superaron los umbrales geométricos en los
+puntos consultados; no garantiza navegación segura. La suspensión
+sigue siendo aproximada y Gazebo no está validado.

@@ -26,3 +26,23 @@
 
 Este trabajo está en la rama feature/procedural-terrain-ground-truth,
 independiente de la rama del modelo robótico.
+
+
+## Iteración: primer filtro geométrico de transitabilidad
+
+- [x] Plano de apoyo mínimo-cuadrático para cuatro ruedas fijas.
+- [x] Medición del residuo de no coplanaridad.
+- [x] Aproximación del despeje del chasis mediante puntos muestreados.
+- [x] Comparación de orientaciones, modo rígido y margen de recorrido suspendido.
+- [x] Adaptadores de oráculo analítico y cuadrícula de elevación con celdas unknown.
+- [x] Pruebas unitarias y comando reproducible en Python sin ROS 2.
+- [ ] Verificar el resultado contra contactos y alturas reales de Gazebo.
+- [ ] Sustituir oráculo por mapas obtenidos de sensores.
+- [ ] Añadir incertidumbre, probabilidades y límites de observación.
+- [ ] Evaluar trayectorias completas, no solo una pose.
+- [ ] Contrastar el filtro geométrico con el estado del arte y los baselines M0-M3.
+
+El desarrollo está encadenado a la rama del generador de terreno:
+feature/geometric-traversability-baseline depende de
+feature/procedural-terrain-ground-truth. La documentación completa se
+encuentra en docs/geometric-screening.md.

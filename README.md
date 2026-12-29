@@ -117,3 +117,30 @@ Consultar docs/geometric-screening.md. **IMPORTANTE:** la categoría
 safe solo indica que no se superaron los umbrales geométricos en los
 puntos consultados; no garantiza navegación segura. La suspensión
 sigue siendo aproximada y Gazebo no está validado.
+
+
+## Iteración M3 — mediciones incompletas e incertidumbre (rama feature)
+
+La rama feature/terrain-uncertainty-observability incorpora un primer
+prototipo de observabilidad y márgenes de incertidumbre. Genera una
+cuadrícula de elevaciones con rango, campo de visión, pérdidas de
+lecturas y ruido reproducibles; el cribado usa esa cuadrícula observada
+y **no** recibe directamente el ground truth del escenario.
+
+Distingue cuatro resultados: unsafe (violación geométrica definida
+en las bandas), caution (violación posible), unknown (faltan datos)
+y safe (solo pasa los umbrales muestreados bajo las bandas asumidas,
+NO equivale a desplazamiento físicamente seguro).
+
+Experimento reproducible desde Windows:
+
+~~~powershell
+python -m unittest discover -s tests -v
+python scripts/simulate_uncertainty.py --terrain-seed 42 --sensor-seed 1337 --cells 128 --mode both
+~~~
+
+Leer [docs/uncertainty-observability.md](docs/uncertainty-observability.md).
+Las bandas k*sigma son hipótesis exploratorias, **no** intervalos
+con confianza probabilística calibrada. Todavía NO hay raycasting,
+oclusiones reales, navegación ni pruebas ROS 2/Gazebo. Esta rama
+depende de los PR #2 y #3; el PR #1 permanece independiente.

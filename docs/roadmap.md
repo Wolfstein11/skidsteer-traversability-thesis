@@ -46,3 +46,25 @@ El desarrollo está encadenado a la rama del generador de terreno:
 feature/geometric-traversability-baseline depende de
 feature/procedural-terrain-ground-truth. La documentación completa se
 encuentra en docs/geometric-screening.md.
+
+
+## Iteración 4: incertidumbre y observabilidad sintéticas (diciembre 2026)
+
+- [x] Contrato de elevación con media, dispersión y estado no observado.
+- [x] Cuadrícula parcial con interpolación que no inventa mediciones faltantes.
+- [x] Cobertura sintética de sensor mediante rango y campo de visión.
+- [x] Ruido gaussiano reproducible y pérdida independiente de lecturas.
+- [x] Bandas exploratorias k*sigma y acotación geométrica por intervalos.
+- [x] Cribado con unsafe / caution / unknown / safe y razones.
+- [x] Comparación de modos rígido/suspendido desde una CLI reproducible.
+- [x] Pruebas unitarias y documentación sin dependencia de ROS 2.
+- [ ] Añadir oclusión física basada en raycasting; NO implementada.
+- [ ] Incorporar modelos de sesgo y errores de sensor correlacionados.
+- [ ] Calibrar estadísticamente sigma y evaluar cobertura real de las bandas.
+- [ ] Integrar mediciones de LiDAR y Grid Map desde ROS 2.
+- [ ] Evaluar trayectorias completas con incertidumbre y Nav2.
+- [ ] Contrastar umbrales geométricos con contactos y dinámica de Gazebo.
+
+**Dependencia de ramas:** PR #2 -> PR #3 -> PR #4. Los
+resultados existentes son geométricos y exploratorios, no
+validación física ni prueba de seguridad.

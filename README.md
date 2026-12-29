@@ -78,3 +78,20 @@ Los scripts antiguos `create_public_repo.*` se han descartado de este paquete: *
 - No subir PDF editorial del artículo ni material institucional de terceros sin comprobar derechos.
 - Resultados y cifras de ejemplo deben etiquetarse como hipotéticos hasta realizar ensayos.
 - **Licencia del código propio: pendiente de decisión del titular.** La visibilidad pública no equivale a una licencia de reutilización.
+
+
+## Escenarios de terreno con ground truth (rama feature)
+
+El generador Python en src/traversability_core/terrain.py permite crear
+terrenos sintéticos reproducibles con baches elípticos y su referencia
+geométrica métrica sin depender de ROS 2. Para ejecutarlo desde Windows:
+
+~~~powershell
+python scripts/generate_terrain.py --output generated/terrain_42 --seed 42 --cells 256 --count 5
+python -m unittest discover -s tests -v
+~~~
+
+La salida incluye ground_truth.csv, metadata.json, heightmap.png y una
+plantilla SDF. La carga de Gazebo y la concordancia física de su heightmap
+**siguen pendientes de prueba en Ubuntu**. Consulte
+[docs/terrain-generator.md](docs/terrain-generator.md).

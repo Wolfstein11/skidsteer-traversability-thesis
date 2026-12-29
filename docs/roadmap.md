@@ -68,3 +68,23 @@ encuentra en docs/geometric-screening.md.
 **Dependencia de ramas:** PR #2 -> PR #3 -> PR #4. Los
 resultados existentes son geométricos y exploratorios, no
 validación física ni prueba de seguridad.
+
+
+## Iteración 5 — evaluación geométrica de trayectorias
+
+- [x] Definir trayectorias por waypoints Pose2D con nombres únicos.
+- [x] Muestrear traslación, giro más corto y movimiento máximo de esquina.
+- [x] Incluir giros sobre el sitio y limitar presupuesto de muestras.
+- [x] Evaluar cada pose sobre el mismo mapa observado y k*sigma.
+- [x] Agregar unsafe/unknown/caution/safe, causas, distancias y despejes.
+- [x] Comparar rutas predefinidas y ambas variantes geométricas del robot.
+- [x] CLI reproducible JSON y pruebas Python de rutas/semántica.
+- [ ] Verificar colisiones continuas y recorrido de volúmenes reales.
+- [ ] Validar factibilidad diferencial/skid-steering y dinámica de giros.
+- [ ] Integrar planificador Nav2 consciente de orientación.
+- [ ] Validar SLAM/percepción, contacto y suspensión en Gazebo.
+- [ ] Comparar M0-M3 con estadísticas sobre datos independientes.
+
+**Dependencias Git:** PR #2 -> #3 -> #4 -> #5.
+El PR #1 modela robot y suspensión independientemente.
+Categoría safe es solamente cribado geométrico discreto.

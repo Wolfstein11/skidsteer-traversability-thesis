@@ -117,7 +117,7 @@ python scripts/compare_trajectories.py --cells 64 --include-poses --output gener
 
 Se comparan dos rutas diseñadas manualmente para un escenario fijo:
 - direct: cruza una depresión central, radios 0.65 x 0.45 m
-  y profundidad 0.22 m.
+  y profundidad 0.40 m.
 - north_detour: rodea la depresión mediante segmentos rectos y
   giros sobre el sitio, con franja superior y=1.15 m.
 
